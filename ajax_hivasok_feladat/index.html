@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Név keresése ID alapján</title>
+</head>
+<body>
+
+
+    <form method="post" onsubmit="return getName(event)">
+
+    <h1>Név keresése ID alapján</h1>
+
+    <input type="number" name="id" id="userId" placeholder="Add meg az ID-t">
+    <br><br>
+
+        <label>Név: <input type="text" id="result" readonly></label><br>
+
+        <label>Születési dátum: <input type="text" id="resultBirthday" readonly></label><br>
+
+        <button type="submit">Keresés</button>
+    
+    </form>
+    <script>
+        function getName(event) {
+            
+            event.preventDefault(); 
+            var id = document.getElementById('userId').value;
+            var xhr = new XMLHttpRequest(); 
+            xhr.open('GET', 'get_name.php?id=' + id, true); 
+            xhr.onreadystatechange = function() { //őszinte leszek ezt w3-ról ról
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                  
+                    var response = JSON.parse(xhr.responseText);
+                    document.getElementById('result').value = response.name;
+                    document.getElementById('resultBirthday').value = response.birthday;                
+                
+                    if (response.id !== -1) 
+                    {
+                        document.getElementById('userId').style.backgroundColor = null;
+                        document.getElementById('userId').style.backgroundColor = '#90EE90';
+                    }
+                    else
+                    {
+                        document.getElementById('userId').style.backgroundColor = null;
+                        document.getElementById('userId').style.backgroundColor = '#FF5733';
+                        document.getElementById('result').value = '(1 - 15)';
+                        document.getElementById('resultBirthday').value = ' ';
+                    }
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>
